@@ -4,7 +4,7 @@ description: "Gives Claude a persistent brain for your project - structured memo
 license: MIT
 metadata:
   author: thisiskishor
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Code-Brain
@@ -12,7 +12,7 @@ metadata:
 > Persistent memory for AI agents - structured context that survives sessions, agents, and restarts. Every session starts fully briefed. Every session ends with a clean handoff. Nothing forgotten, duplicated, or contradicted.
 
 **Author:** Kishor Gartaula ([@thisiskishor](https://github.com/thisiskishor)) - [kishorgartaula.com.np](https://www.kishorgartaula.com.np)
-**Version:** 1.0.0 - Built on the AI Brain Protocol base, significantly expanded.
+**Version:** 1.1.0 - Built on the AI Brain Protocol base, significantly expanded.
 **License:** MIT (with attribution requirement — see [NOTICE.md](../NOTICE.md))
 
 Claude forgets everything when a session ends. Code-Brain fixes that. It gives Claude a structured brain for your project - session memory, agent handoffs, and context that survives restarts, new sessions, and multiple agents working on the same codebase. It is built on the AI Brain Protocol - a session management pattern developed through building live, complex projects - and expanded with a compressed entry point, dedicated action queue, cross-session lessons accumulator, mid-session checkpoints, and a session lock system. Every session starts fully oriented. Every session ends with a clean handoff written for the next agent, not the current one.
