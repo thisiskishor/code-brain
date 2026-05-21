@@ -2,9 +2,25 @@
 
 ---
 
+## [1.1.0] - 2026-05-21
+
+### Added
+
+- **"When to Use This Skill" section** - use cases and personas for solo developers, team projects, large codebases, async teams, complex features, and architectural decision tracking
+- **"How to Use (Invocation Examples)" section** - detailed trigger examples for all 5 modes: init, start, save, close, status with both command and natural language variants
+- **"Worked Example: Complete Session Lifecycle"** - realistic walkthrough showing init â†’ start â†’ save â†’ close flow on a Next.js project with example outputs
+- **"Pre-flight Checklist"** - setup requirements before initializing Code-Brain
+- **"Related Skills" section** - recommendation to pair with code-recon for topology mapping
+- **Enhanced author attribution** - prominent link to GitHub profile and personal website
+- **Proper MIT licensing** - LICENSE file with copyright notice and attribution requirement
+- **NOTICE.md** - attribution requirements for modifications and republishing
+- **CONTRIBUTING.md updates** - clear attribution expectations for contributors
+
+---
+
 ## [1.0.0] - 2026-05-18
 
-Initial release of Code-Brain - rebuilt and significantly expanded from the earlier “AI Brain / Cortex Protocol” prototype that I created to build live, complex projects.
+Initial release of Code-Brain - rebuilt and significantly expanded from the earlier ï¿½AI Brain / Cortex Protocolï¿½ prototype that I created to build live, complex projects.
 
 ### Core (from AI Brain Protocol base)
 - `/code-brain init` - scaffold `.brain/` folder with stack auto-detection

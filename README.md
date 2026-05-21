@@ -1,5 +1,10 @@
 # Code-Brain - Persistent Memory for Claude Code
 
+**Original Author:** Kishor Gartaula ([@thisiskishor](https://github.com/thisiskishor))  
+**License:** MIT — Use freely, modify, and share with attribution (see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) for details)
+
+---
+
 Claude forgets everything when a session ends. Code-Brain fixes that.
 
 It gives Claude a structured brain for your project - session memory, agent handoffs, and context that survives restarts, new sessions, and multiple agents working on the same codebase. Every session starts fully briefed. Every session ends with a clean handoff. Nothing forgotten, duplicated, or contradicted.
@@ -170,10 +175,15 @@ See the [`examples/example-project/.brain/`](examples/example-project/.brain/) f
 
 ---
 
-## License
+## License & Attribution
 
-MIT - use freely, modify, share.
+This work is licensed under the MIT License with an **attribution requirement**.
 
-## Author
+If you modify and republish this skill, you must:
+- Retain the copyright notice (Kishor Gartaula)
+- Include attribution to the original author
+- Include the full LICENSE file
 
-[thisiskishor](https://github.com/thisiskishor) - [kishorgartaula.com.np](https://www.kishorgartaula.com.np)
+See [NOTICE.md](NOTICE.md) for details.
+
+**Original author:** [Kishor Gartaula](https://github.com/thisiskishor) — [kishorgartaula.com.np](https://www.kishorgartaula.com.np)

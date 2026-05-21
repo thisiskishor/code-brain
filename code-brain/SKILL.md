@@ -4,21 +4,195 @@ description: "Gives Claude a persistent brain for your project - structured memo
 license: MIT
 metadata:
   author: thisiskishor
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Code-Brain
 
 > Persistent memory for AI agents - structured context that survives sessions, agents, and restarts. Every session starts fully briefed. Every session ends with a clean handoff. Nothing forgotten, duplicated, or contradicted.
 
-**Author:** [thisiskishor](https://github.com/thisiskishor) - [kishorgartaula.com.np](https://www.kishorgartaula.com.np)
-**Version:** 1.0.0 - Built on the AI Brain Protocol base, significantly expanded.
+**Author:** Kishor Gartaula ([@thisiskishor](https://github.com/thisiskishor)) - [kishorgartaula.com.np](https://www.kishorgartaula.com.np)
+**Version:** 1.1.0 - Built on the AI Brain Protocol base, significantly expanded.
+**License:** MIT (with attribution requirement — see [NOTICE.md](../NOTICE.md))
 
 Claude forgets everything when a session ends. Code-Brain fixes that. It gives Claude a structured brain for your project - session memory, agent handoffs, and context that survives restarts, new sessions, and multiple agents working on the same codebase. It is built on the AI Brain Protocol - a session management pattern developed through building live, complex projects - and expanded with a compressed entry point, dedicated action queue, cross-session lessons accumulator, mid-session checkpoints, and a session lock system. Every session starts fully oriented. Every session ends with a clean handoff written for the next agent, not the current one.
+
+## When to Use This Skill
+
+Use Code-Brain when you:
+
+- **Work on the same project across multiple sessions** — Stay oriented when picking up work days or weeks later
+- **Hand off code to teammates** — Write a session handoff, not an email. HANDOFF.md is the story.
+- **Work in large codebases** — Session memory means you don't reload 100 files of context every time
+- **Manage long-running features** — Lessons accumulate in PATTERNS.md so you don't repeat mistakes
+- **Collaborate asynchronously** — No oral handoffs needed. Every session closes with full documentation.
+- **Track architectural decisions** — DECISIONS.md keeps debates from happening twice
+- **Work solo but switch between projects** — BRIEF.md gives fast re-entry
+
+**Who benefits most:**
+- Solo developers switching between multiple projects
+- Team leads managing code across multiple engineers
+- Startup teams in different timezones
+- Teams shipping complex features that span many sessions
+- Anyone tired of starting over every session
+
+---
+
+## How to Use (Invocation Examples)
+
+Once installed, invoke Code-Brain with any of these:
+
+### Starting a new project
+```
+/code-brain init
+```
+Claude detects your stack, scaffolds `.brain/`, and creates initial templates.
+
+### Beginning a work session
+```
+/code-brain start
+```
+Or trigger with natural phrases:
+- "Resume the project"
+- "Where were we?"
+- "Brief me on the current state"
+- "Start session"
+
+Claude reads your session memory and orients you in seconds.
+
+### Saving progress mid-session
+```
+/code-brain save
+```
+Or:
+- "Save progress"
+- "Checkpoint"
+- "Handing off to another agent"
+
+Updates BRIEF.md and NEXT.md without closing the session.
+
+### Ending a session with full documentation
+```
+/code-brain close
+```
+Or:
+- "End session"
+- "Close session"
+- "Wrap up"
+
+Claude writes session docs, updates handoff, and stages everything for your commit.
+
+### Quick health check
+```
+/code-brain status
+```
+Or:
+- "What's the current state?"
+- "Health check"
+- "Session status"
+
+Read-only. Safe to run anytime.
+
+---
 
 ## Templates and References
 
 All file templates live in `references/templates/`. Token budget guidance is in `references/token-guide.md`. Read the relevant template when writing that file - do not invent formats from memory.
+
+---
+
+## Worked Example: Complete Session Lifecycle
+
+### Scenario
+
+Starting a new Next.js project, running through S00 (init) → S01 (first feature).
+
+### Session Flow
+
+**Step 1: Initialize (S00)**
+
+```
+User: /code-brain init
+
+Claude:
+✓ Detected: Next.js 14 + TypeScript + PostgreSQL (Supabase)
+✓ Stack: Turborepo monorepo, ESLint, Tailwind
+✓ Created .brain/ folder with 16 files:
+  - ctx/CONVENTIONS.md (filled from tsconfig, package.json)
+  - ctx/TOOLS.md (lists available MCPs)
+  - rules/DB.md (Supabase patterns)
+  - rules/AUTH.md (Session handling)
+  - ref/ARCHITECTURE.md (app/ structure mapped)
+  - ref/DATABASE.md (schema placeholder)
+  - ref/DECISIONS.md (empty, ready for ADRs)
+  - PATTERNS.md (empty)
+  - BOOT.md (session 0, next is S01)
+  - BRIEF.md (compressed orientation)
+  - state/, sessions/, and more
+
+Code-Brain initialized for my-saas-app
+Stack: Next.js 14
+Session: S00 (init) → run /code-brain start to begin S01
+```
+
+**Step 2: Start S01**
+
+```
+User: /code-brain start
+
+Claude:
+✓ Read BRIEF.md (150 tokens - fast orientation)
+✓ Loaded BOOT.md, HANDOFF.md, STATE.md
+✓ Session L1 (quick fix) detected
+✓ Created LOCK.md (session active)
+✓ Created .brain/sessions/S01/objective.md
+
+Code-Brain: Session S01 started | L1 | 2026-05-21
+Last session: S00 (initialization)
+Today's focus: Fix landing page font scaling
+Available tools: [Vercel, Supabase, git]
+```
+
+**Step 3: Work + Checkpoint (mid-session)**
+
+```
+User: /code-brain save
+
+Claude:
+✓ Updated NEXT.md (marked font fix done, added new tasks)
+✓ Updated BRIEF.md (current progress snapshot)
+✓ Added [CHECKPOINT 14:23] to objective.md
+  "Fixed font scaling on mobile, now starting auth flow"
+✓ Session still active
+
+Code-Brain: Checkpoint saved
+BRIEF.md and NEXT.md updated
+Session S01 still active - run /code-brain close to end it
+```
+
+**Step 4: Close Session**
+
+```
+User: /code-brain close
+
+Claude:
+✓ Wrote .brain/sessions/S01/delta.md (what changed)
+✓ Wrote .brain/sessions/S01/log.md (step-by-step)
+✓ Updated HANDOFF.md (for next agent):
+  "S01 completed font fixes + began auth flow. 
+   Auth partially done in app/(auth)/. 
+   Next: finish JWT middleware, test protected routes."
+✓ Updated STATE.md (build ✅, tests ✅, landing page feature ✅)
+✓ Updated NEXT.md (auth flow moved to S02)
+✓ Updated BRIEF.md (<200 tokens, ready for S02)
+✓ Appended to sessions/index.md
+✓ Deleted LOCK.md
+
+Code-Brain: Session S01 closed
+Staged: .brain/ (ready to commit)
+Summary: Font scaling + auth setup
+Next session: S02
+```
 
 ---
 
@@ -388,6 +562,14 @@ Session S{NN} still active - run /code-brain close to end it
 
 ---
 
+## Related Skills
+
+- **code-recon** — Map your codebase BEFORE running code-brain init
+  - Use together: Run `map this repo` to understand structure, then `/code-brain init` to set up memory
+  - Why pair them: code-recon informs better ARCHITECTURE.md and CONVENTIONS.md
+
+---
+
 ## Skill Boundaries
 
 **Does well:**
@@ -402,3 +584,5 @@ Session S{NN} still active - run /code-brain close to end it
 - Auto-commit code - user always controls git commits
 - Maintain context within a session - that is Claude's context window
 - Auto-detect every edge case of every stack - fill in blanks when uncertain
+- Work on projects that are not git repositories (needs `git log` access)
+- Maintain documentation if `.brain/` folder is not committed regularly

@@ -24,6 +24,17 @@ Contributions welcome - improvements to session logic, new template formats, bet
 - Do not make BRIEF.md longer - the 200-token limit is a hard constraint, not a guideline
 - Do not auto-commit in any mode - the user always controls git
 
+## Attribution & Modifications
+
+This skill is by Kishor Gartaula. If you modify and republish this skill:
+
+- Retain the original copyright notice: "Copyright (c) 2026 Kishor Gartaula"
+- Credit the original author and link to https://github.com/thisiskishor
+- Clearly indicate what you modified
+- Include the LICENSE file with your distribution
+
+See [NOTICE.md](NOTICE.md) for full details on attribution requirements.
+
 ## License
 
 By contributing, you agree your contributions are licensed under MIT.
